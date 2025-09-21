@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>GeoScope</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Link to external CSS file instead of inline styles -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <h1 style="text-align: left; margin: 10px;">大阪特化防災アプリ</h1>
+    <h2 style="text-align: left; margin: 8px;">防災モード</h2>
+    <div id="map"></div>
+    
+
+    <!-- 情報カードを地図下に追加 -->
+    <div id="infoCard" style="
+        width: 100%;
+        max-width: 800px;
+        margin: 10px auto;
+        padding: 15px;
+        background: #f9f9f9;
+        border: 1px solid #ccc;
+        box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        font-family: sans-serif;
+        min-height: 120px;
+        color: #333;
+        border-radius: 8px;
+    ">
+        <div id="currentLocationInfo" style="display: none;">
+            <h3 style="margin: 0 0 10px 0; color: #2c3e50;">📍 現在地</h3>
+            <div id="locationDetails" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 14px;">
+                <div>
+                    <strong>ここの地形は…</strong> <span id="currentTerrain">取得中...</span><br>
+                    <strong></strong> <span id="disasterRisk">評価中...</span><br>
+                    <strong>説明:</strong> <span id="warnings">確認中...</span>
+                </div>
+                <div>
+                    <strong>過去の災害:</strong> <span id="disasterHistory">調査中...</span><br>
+                    <strong>最寄り避難所:</strong> <span id="nearestShelter">検索中...</span>
+                    
+                </div>
+            </div>
+        </div>
+        <div id="defaultMessage" style="text-align: center; color: #666;">
+            現在地を取得中... 
+        </div>
+    </div>
+    
+    <!-- 地形判別ボタンを追加 -->
+    <div style="text-align: center; margin: 10px;">
+        <button id="detectTerrainBtn">📌 他の場所の災害リスクを判定</button>
+    </div>
+
+    <!-- Leaflet.js ライブラリ読み込み -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.vectorgrid/dist/Leaflet.VectorGrid.bundled.js"></script>
+
+    <!-- Link to external JavaScript file instead of inline script -->
+    <script src="script.js"></script>
+</body>
+<footer style="font-size: small; text-align: center; margin-top: 20px;">
+    地図画像の出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>
+</footer>
+</html>
